@@ -1,4 +1,4 @@
-
+﻿
 import {
   Injectable,
   NotFoundException,
@@ -19,6 +19,18 @@ interface FiltrosLocalizacao {
   onibusId?: string;
 }
 
+type OnibusResposta = Pick<
+  Onibus,
+  'id' | 'placa' | 'modelo' | 'status' | 'rotaId'
+>;
+
+type LocalizacaoResposta = Pick<
+  Localizacao,
+  'id' | 'latitude' | 'longitude' | 'registradaEm' | 'onibusId'
+> & {
+  onibus?: OnibusResposta;
+};
+
 @Injectable()
 export class LocalizacaoService {
   constructor(
@@ -29,6 +41,43 @@ export class LocalizacaoService {
     private readonly onibusRepository: Repository<Onibus>,
   ) {}
 
+  private paraResposta(
+    localizacao: Localizacao,
+  ): LocalizacaoResposta {
+    const resposta: LocalizacaoResposta = {
+      id: localizacao.id,
+      latitude: localizacao.latitude,
+      longitude: localizacao.longitude,
+      registradaEm: localizacao.registradaEm,
+      onibusId: localizacao.onibusId,
+    };
+
+    if (localizacao.onibus) {
+      resposta.onibus = {
+        id: localizacao.onibus.id,
+        placa: localizacao.onibus.placa,
+        modelo: localizacao.onibus.modelo,
+        status: localizacao.onibus.status,
+        rotaId: localizacao.onibus.rotaId,
+      };
+    }
+
+    return resposta;
+  }
+
+  private async buscarEntidade(id: number): Promise<Localizacao> {
+    const localizacao = await this.localizacaoRepository.findOne({
+      where: { id },
+      relations: { onibus: true },
+    });
+
+    if (!localizacao) {
+      throw new NotFoundException('Localização não encontrada');
+    }
+
+    return localizacao;
+  }
+
   async create(data: CreateLocalizacaoDto) {
     const onibus = await this.onibusRepository.findOneBy({
       id: data.onibusId,
@@ -38,50 +87,64 @@ export class LocalizacaoService {
       throw new NotFoundException('Ônibus não encontrado');
     }
 
-    const localizacao = this.localizacaoRepository.create(data);
+    const localizacao = this.localizacaoRepository.create({
+      ...data,
+      onibus,
+    });
 
-    return this.localizacaoRepository.save(localizacao);
+    const salva = await this.localizacaoRepository.save(localizacao);
+
+    return this.paraResposta(salva);
   }
+
   async createByRfid(data: CreateLocalizacaoRfidDto) {
-  const onibus = await this.onibusRepository.findOneBy({
-    identificacaoRFID: data.identificacaoRFID,
-  });
+    const onibus = await this.onibusRepository.findOneBy({
+      identificacaoRFID: data.identificacaoRFID,
+    });
 
-  if (!onibus) {
-    throw new NotFoundException('Ônibus não encontrado para esse RFID');
+    if (!onibus) {
+      throw new NotFoundException(
+        'Ônibus não encontrado para esse RFID',
+      );
+    }
+
+    const localizacao = this.localizacaoRepository.create({
+      latitude: data.latitude,
+      longitude: data.longitude,
+      onibusId: onibus.id,
+      onibus,
+    });
+
+    const salva = await this.localizacaoRepository.save(localizacao);
+
+    return this.paraResposta(salva);
   }
 
-  const localizacao = this.localizacaoRepository.create({
-    latitude: data.latitude,
-    longitude: data.longitude,
-    onibusId: onibus.id,
-  });
+  async findLatestByRfid(identificacaoRFID: string) {
+    const onibus = await this.onibusRepository.findOneBy({
+      identificacaoRFID,
+    });
 
-  return this.localizacaoRepository.save(localizacao);
-}
-async findLatestByRfid(identificacaoRFID: string) {
-  const onibus = await this.onibusRepository.findOneBy({
-    identificacaoRFID,
-  });
+    if (!onibus) {
+      throw new NotFoundException(
+        'Ônibus não encontrado para esse RFID',
+      );
+    }
 
-  if (!onibus) {
-    throw new NotFoundException('Ônibus não encontrado para esse RFID');
+    const localizacao = await this.localizacaoRepository.findOne({
+      where: { onibusId: onibus.id },
+      relations: { onibus: true },
+      order: { registradaEm: 'DESC' },
+    });
+
+    if (!localizacao) {
+      throw new NotFoundException(
+        'Nenhuma localização encontrada para esse ônibus',
+      );
+    }
+
+    return this.paraResposta(localizacao);
   }
-
-  const localizacao = await this.localizacaoRepository.findOne({
-    where: { onibusId: onibus.id },
-    relations: { onibus: true },
-    order: { registradaEm: 'DESC' },
-  });
-
-  if (!localizacao) {
-    throw new NotFoundException(
-      'Nenhuma localização encontrada para esse ônibus',
-    );
-  }
-
-  return localizacao;
-}
 
   async findAll(filtros: FiltrosLocalizacao = {}) {
     const page =
@@ -126,7 +189,9 @@ async findLatestByRfid(identificacaoRFID: string) {
       });
 
     return {
-      dados,
+      dados: dados.map((localizacao) =>
+        this.paraResposta(localizacao),
+      ),
       total,
       pagina: page,
       limite: limit,
@@ -135,20 +200,13 @@ async findLatestByRfid(identificacaoRFID: string) {
   }
 
   async findOne(id: number) {
-    const localizacao = await this.localizacaoRepository.findOne({
-      where: { id },
-      relations: { onibus: true },
-    });
+    const localizacao = await this.buscarEntidade(id);
 
-    if (!localizacao) {
-      throw new NotFoundException('Localização não encontrada');
-    }
-
-    return localizacao;
+    return this.paraResposta(localizacao);
   }
 
   async update(id: number, data: UpdateLocalizacaoDto) {
-    const localizacao = await this.findOne(id);
+    const localizacao = await this.buscarEntidade(id);
 
     if (data.onibusId !== undefined) {
       const onibus = await this.onibusRepository.findOneBy({
@@ -158,18 +216,23 @@ async findLatestByRfid(identificacaoRFID: string) {
       if (!onibus) {
         throw new NotFoundException('Ônibus não encontrado');
       }
+
+      localizacao.onibus = onibus;
     }
 
     this.localizacaoRepository.merge(localizacao, data);
 
-    return this.localizacaoRepository.save(localizacao);
+    const atualizada =
+      await this.localizacaoRepository.save(localizacao);
+
+    return this.paraResposta(atualizada);
   }
 
   async remove(id: number) {
-    const localizacao = await this.findOne(id);
+    const localizacao = await this.buscarEntidade(id);
 
     await this.localizacaoRepository.remove(localizacao);
 
-    return localizacao;
+    return this.paraResposta(localizacao);
   }
 }
