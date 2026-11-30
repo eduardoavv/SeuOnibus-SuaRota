@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { validate } from 'class-validator';
 import { CreateLocalizacaoDto } from './create-localizacao.dto.js';
 describe('CreateLocalizacaoDto', () => {
-  it('deve aceitar localiza��o v�lida', async () => {
+  it('deve aceitar localizaÃ§Ã£o vÃ¡lida', async () => {
     const dto = Object.assign(new CreateLocalizacaoDto(), {
       latitude: -8.05,
       longitude: -34.9,
@@ -46,7 +46,7 @@ describe('CreateLocalizacaoDto', () => {
     const erros = await validate(dto);
     expect(erros.some((e) => e.property === 'longitude')).toBe(true);
   });
-  it('deve rejeitar onibusId n�o inteiro', async () => {
+  it('deve rejeitar onibusId nÃ£o inteiro', async () => {
     const dto = Object.assign(new CreateLocalizacaoDto(), {
       latitude: -8.05,
       longitude: -34.9,
@@ -63,7 +63,7 @@ describe('CreateLocalizacaoDto', () => {
     const erros = await validate(dto);
     expect(erros.some((e) => e.property === 'onibusId')).toBe(true);
   });
-  it('deve rejeitar latitude n�o num�rica', async () => {
+  it('deve rejeitar latitude nÃ£o numÃ©rica', async () => {
     const dto = Object.assign(new CreateLocalizacaoDto(), {
       latitude: 'abc',
       longitude: -34.9,

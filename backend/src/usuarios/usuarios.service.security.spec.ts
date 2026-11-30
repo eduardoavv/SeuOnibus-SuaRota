@@ -3,7 +3,7 @@ import { getRepositoryToken } from '@nestjs/typeorm';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { UsuariosService } from './usuarios.service.js';
 import { Usuario } from '../database/entities/usuario.entity.js';
-describe('UsuariosService - segurança dos dados', () => {
+describe('UsuariosService - seguranÃƒÂ§a dos dados', () => {
   let service: UsuariosService;
   const usuarioRepositoryMock = {
     find: vi.fn(),
@@ -24,7 +24,7 @@ describe('UsuariosService - segurança dos dados', () => {
     service = module.get<UsuariosService>(UsuariosService);
     vi.clearAllMocks();
   });
-  it('não deve retornar senha na listagem de usuários', async () => {
+  it('nÃƒÂ£o deve retornar senha na listagem de usuÃƒÂ¡rios', async () => {
     usuarioRepositoryMock.find.mockResolvedValue([
       {
         id: 1,
@@ -43,7 +43,7 @@ describe('UsuariosService - segurança dos dados', () => {
       tipo: 'ALUNO',
     });
   });
-  it('não deve retornar senha ao buscar usuário por ID', async () => {
+  it('nÃƒÂ£o deve retornar senha ao buscar usuÃƒÂ¡rio por ID', async () => {
     usuarioRepositoryMock.findOne.mockResolvedValue({
       id: 1,
       nome: 'Emerson',
@@ -60,7 +60,7 @@ describe('UsuariosService - segurança dos dados', () => {
       tipo: 'ALUNO',
     });
   });
-  it('não deve retornar senha após atualizar usuário', async () => {
+  it('nÃƒÂ£o deve retornar senha apÃƒÂ³s atualizar usuÃƒÂ¡rio', async () => {
     const usuario = {
       id: 1,
       nome: 'Emerson',

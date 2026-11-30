@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { validate } from 'class-validator';
 import { CreateParadaDto } from './create-parada.dto.js';
 describe('CreateParadaDto', () => {
-  it('deve aceitar parada com dados v�lidos', async () => {
+  it('deve aceitar parada com dados vÃ¡lidos', async () => {
     const dto = Object.assign(new CreateParadaDto(), {
       nome: 'Parada Central',
       latitude: -8.05,
@@ -63,7 +63,7 @@ describe('CreateParadaDto', () => {
     });
     expect(await validate(dto)).toHaveLength(0);
   });
-  it('deve rejeitar latitude n�o num�rica', async () => {
+  it('deve rejeitar latitude nÃ£o numÃ©rica', async () => {
     const dto = Object.assign(new CreateParadaDto(), {
       nome: 'Parada',
       latitude: 'abc',

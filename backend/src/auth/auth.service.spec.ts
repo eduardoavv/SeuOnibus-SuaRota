@@ -1,46 +1,70 @@
 
-import {
-  Injectable,
-  UnauthorizedException,
-} from '@nestjs/common';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { UnauthorizedException } from '@nestjs/common';
+import { AuthService } from './auth.service.js';
 
-import { JwtService } from '@nestjs/jwt';
-import { UsuariosService } from '../usuarios/usuarios.service.js';
+describe('AuthService', () => {
+  let authService: AuthService;
 
-@Injectable()
-export class AuthService {
-  constructor(
-    private readonly usuariosService: UsuariosService,
-    private readonly jwtService: JwtService,
-  ) {}
+  const usuariosServiceMock = {
+  verificarSenha: vi.fn(),
+  buscarPorEmail: vi.fn(),
+  };
 
-  async login(email: string, senha: string) {
-    const senhaValida = await this.usuariosService.verificarSenha(
-      email,
-      senha,
+  const jwtServiceMock = {
+    signAsync: vi.fn(),
+  };
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+
+    authService = new AuthService(
+      usuariosServiceMock as any,
+      jwtServiceMock as any,
+    );
+  });
+
+  it('deve realizar login e retornar token JWT', async () => {
+    const usuario = {
+      id: 1,
+      nome: 'Emerson',
+      email: 'emerson@email.com',
+      tipo: 'ALUNO',
+    };
+
+    usuariosServiceMock.verificarSenha.mockResolvedValue(true);
+    usuariosServiceMock.buscarPorEmail.mockResolvedValue(usuario);
+    jwtServiceMock.signAsync.mockResolvedValue('token-teste');
+
+    const resultado = await authService.login(
+      'emerson@email.com',
+      '123456',
     );
 
-    if (!senhaValida) {
-      throw new UnauthorizedException('E-mail ou senha inválidos');
-    }
+    expect(resultado.access_token).toBe('token-teste');
+    expect(resultado.usuario).toEqual(usuario);
+    expect(jwtServiceMock.signAsync).toHaveBeenCalledWith({
+      sub: 1,
+      email: 'emerson@email.com',
+      tipo: 'ALUNO',
+    });
+  });
 
-    const usuarios = await this.usuariosService.listar();
+  it('deve rejeitar login com senha inválida', async () => {
+    usuariosServiceMock.verificarSenha.mockResolvedValue(false);
 
-    const usuario = usuarios.find((item) => item.email === email);
+    await expect(
+      authService.login('emerson@email.com', 'senhaerrada'),
+    ).rejects.toThrow(UnauthorizedException);
 
-    if (!usuario) {
-      throw new UnauthorizedException('E-mail ou senha inválidos');
-    }
+    expect(usuariosServiceMock.buscarPorEmail).not.toHaveBeenCalled();
+  });
 
-    const payload = {
-      sub: usuario.id,
-      email: usuario.email,
-      tipo: usuario.tipo,
-    };
-
-    return {
-      access_token: await this.jwtService.signAsync(payload),
-      usuario,
-    };
-  }
-}
+  it('deve rejeitar login quando usuário não for encontrado', async () => {
+    usuariosServiceMock.verificarSenha.mockResolvedValue(true);
+    usuariosServiceMock.buscarPorEmail.mockResolvedValue(null);
+    await expect(
+      authService.login('emerson@email.com', '123456'),
+    ).rejects.toThrow(UnauthorizedException);
+  });
+});
