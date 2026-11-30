@@ -2,19 +2,19 @@ import { describe, it, expect } from 'vitest';
 import { validate } from 'class-validator';
 import { UpdateLocalizacaoDto } from './update-localizacao.dto.js';
 describe('UpdateLocalizacaoDto', () => {
-  it('deve aceitar atualiza��o somente de latitude', async () => {
+  it('deve aceitar atualizaÃ§Ã£o somente de latitude', async () => {
     const dto = Object.assign(new UpdateLocalizacaoDto(), {
       latitude: -8.05,
     });
     expect(await validate(dto)).toHaveLength(0);
   });
-  it('deve aceitar atualiza��o somente de longitude', async () => {
+  it('deve aceitar atualizaÃ§Ã£o somente de longitude', async () => {
     const dto = Object.assign(new UpdateLocalizacaoDto(), {
       longitude: -34.9,
     });
     expect(await validate(dto)).toHaveLength(0);
   });
-  it('deve aceitar atualiza��o somente de onibusId', async () => {
+  it('deve aceitar atualizaÃ§Ã£o somente de onibusId', async () => {
     const dto = Object.assign(new UpdateLocalizacaoDto(), {
       onibusId: 2,
     });
@@ -38,7 +38,7 @@ describe('UpdateLocalizacaoDto', () => {
     const erros = await validate(dto);
     expect(erros.some((e) => e.property === 'longitude')).toBe(true);
   });
-  it('deve rejeitar onibusId n�o inteiro', async () => {
+  it('deve rejeitar onibusId nÃ£o inteiro', async () => {
     const dto = Object.assign(new UpdateLocalizacaoDto(), {
       onibusId: 2.5,
     });

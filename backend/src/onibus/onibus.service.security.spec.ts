@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { OnibusService } from './onibus.service.js';
 import { Onibus } from '../database/entities/onibus.entity.js';
 import { StatusOnibus } from '../database/entities/enums.js';
-describe('OnibusService - segurança dos dados', () => {
+describe('OnibusService - seguranÃƒÂ§a dos dados', () => {
   let service: OnibusService;
   const onibusRepositoryMock = {
     create: vi.fn(),
@@ -18,7 +18,7 @@ describe('OnibusService - segurança dos dados', () => {
     id: 1,
     placa: 'ABC1234',
     identificacaoRFID: 'RFID-SECRETO-123',
-    modelo: 'Ônibus escolar',
+    modelo: 'Ãƒâ€nibus escolar',
     status: StatusOnibus.ATIVO,
     rotaId: 2,
   };
@@ -35,7 +35,7 @@ describe('OnibusService - segurança dos dados', () => {
     service = module.get<OnibusService>(OnibusService);
     vi.clearAllMocks();
   });
-  it('não deve expor RFID ao criar ônibus', async () => {
+  it('nÃƒÂ£o deve expor RFID ao criar ÃƒÂ´nibus', async () => {
     onibusRepositoryMock.create.mockReturnValue({ ...onibusFicticio });
     onibusRepositoryMock.save.mockResolvedValue({ ...onibusFicticio });
     const resultado = await service.create({
@@ -44,7 +44,7 @@ describe('OnibusService - segurança dos dados', () => {
     expect(resultado).not.toHaveProperty('identificacaoRFID');
     expect(resultado).toHaveProperty('placa', 'ABC1234');
   });
-  it('não deve expor RFID na listagem', async () => {
+  it('nÃƒÂ£o deve expor RFID na listagem', async () => {
     onibusRepositoryMock.findAndCount.mockResolvedValue([
       [{ ...onibusFicticio }],
       1,
@@ -53,7 +53,7 @@ describe('OnibusService - segurança dos dados', () => {
     expect(resultado.dados[0]).not.toHaveProperty('identificacaoRFID');
     expect(resultado.dados[0]).toHaveProperty('placa', 'ABC1234');
   });
-  it('não deve expor RFID na consulta por ID', async () => {
+  it('nÃƒÂ£o deve expor RFID na consulta por ID', async () => {
     onibusRepositoryMock.findOneBy.mockResolvedValue({
       ...onibusFicticio,
     });
@@ -61,7 +61,7 @@ describe('OnibusService - segurança dos dados', () => {
     expect(resultado).not.toHaveProperty('identificacaoRFID');
     expect(resultado).toHaveProperty('id', 1);
   });
-  it('não deve expor RFID após atualizar ônibus', async () => {
+  it('nÃƒÂ£o deve expor RFID apÃƒÂ³s atualizar ÃƒÂ´nibus', async () => {
     const onibus = { ...onibusFicticio };
     onibusRepositoryMock.findOneBy.mockResolvedValue(onibus);
     onibusRepositoryMock.merge.mockImplementation((entidade, dados) =>
@@ -74,7 +74,7 @@ describe('OnibusService - segurança dos dados', () => {
     expect(resultado).not.toHaveProperty('identificacaoRFID');
     expect(resultado).toHaveProperty('modelo', 'Novo modelo');
   });
-  it('não deve expor RFID após excluir ônibus', async () => {
+  it('nÃƒÂ£o deve expor RFID apÃƒÂ³s excluir ÃƒÂ´nibus', async () => {
     const onibus = { ...onibusFicticio };
     onibusRepositoryMock.findOneBy.mockResolvedValue(onibus);
     onibusRepositoryMock.remove.mockResolvedValue(onibus);

@@ -37,7 +37,7 @@ export class OnibusService {
   private async buscarEntidade(id: number): Promise<Onibus> {
     const onibus = await this.onibusRepository.findOneBy({ id });
     if (!onibus) {
-      throw new NotFoundException('‘nibus n„o encontrado');
+      throw new NotFoundException('√înibus n√£o encontrado');
     }
     return onibus;
   }
@@ -60,7 +60,7 @@ export class OnibusService {
       limit > 100
     ) {
       throw new BadRequestException(
-        'P·gina ou limite inv·lido. O limite m·ximo È 100.',
+        'P√°gina ou limite inv√°lido. O limite m√°ximo √© 100.',
       );
     }
     if (
@@ -69,7 +69,7 @@ export class OnibusService {
         filtros.status as StatusOnibus,
       )
     ) {
-      throw new BadRequestException('Status inv·lido.');
+      throw new BadRequestException('Status inv√°lido.');
     }
     const where = {
       ...(filtros.status
