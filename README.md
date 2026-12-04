@@ -2,25 +2,25 @@
 
 **Seu ônibus. Sua rota. Seu tempo.**
 
-O **No Ponto** é um sistema desenvolvido para acompanhar ônibus públicos e escolares, permitindo o gerenciamento de veículos, rotas, paradas, usuários e localizações. O objetivo é facilitar o acompanhamento dos transportes e oferecer informações que ajudem os passageiros a organizar melhor seus deslocamentos.
+O **No Ponto** é um sistema desenvolvido para acompanhar ônibus públicos e escolares, permitindo o gerenciamento de veículos, rotas, paradas, usuários, favoritos e registros de localização com suporte a checkpoints RFID. O objetivo é facilitar o acompanhamento dos transportes e oferecer informações que ajudem os passageiros a organizar melhor seus deslocamentos.
 
 ## 🎯 Objetivos do projeto
 
 - Gerenciar os ônibus cadastrados no sistema.
-- Identificar veículos por meio de RFID.
+- Identificar veículos e registrar passagens por meio de RFID.
 - Cadastrar e organizar rotas e paradas.
-- Registrar a localização dos ônibus por GPS.
-- Gerenciar usuários e suas rotas favoritas.
+- Registrar e consultar a localização dos ônibus.
+- Gerenciar usuários, autenticação/autorização e rotas favoritas.
 
 ## 🛠️ Tecnologias utilizadas
 
 - **TypeScript** — linguagem de programação.
 - **Node.js** — ambiente de execução.
 - **NestJS** — framework do backend.
-- **Prisma ORM** — gerenciamento do banco de dados.
-- **PostgreSQL** — sistema gerenciador de banco de dados.
-- **Neon** — hospedagem do PostgreSQL.
-- **bcrypt** — proteção de senhas.
+- **TypeORM** — ORM e gerenciamento de entidades e migrations.
+- **PostgreSQL** — sistema gerenciador de banco de dados (local ou hospedado na nuvem, como no Neon).
+- **JWT / Passport** — autenticação e controle de acesso por papéis.
+- **Helmet e CORS** — proteção HTTP e controle de origem (`FRONTEND_URL`).
 
 ## 📁 Estrutura do projeto
 
@@ -28,27 +28,26 @@ O **No Ponto** é um sistema desenvolvido para acompanhar ônibus públicos e es
 SeuOnibus-SuaRota/
 │
 ├── backend/
-│   ├── prisma/
-│   │   ├── migrations/
-│   │   ├── schema.prisma
-│   │   └── seed.js
-│   │
 │   ├── src/
-│   │   ├── onibus/
-│   │   ├── usuarios/
-│   │   ├── rotas/
-│   │   ├── paradas/
+│   │   ├── auth/
+│   │   ├── database/
+│   │   ├── favoritos/
+│   │   ├── health/
 │   │   ├── localizacao/
-│   │   ├── prisma/
+│   │   ├── onibus/
+│   │   ├── paradas/
+│   │   ├── rotas/
+│   │   ├── usuarios/
 │   │   ├── app.module.ts
 │   │   └── main.ts
 │   │
-│   └── package.json
+│   ├── package.json
+│   ├── package-lock.json
+│   └── README.md
 │
 ├── docs/
 │   └── modelo-de-dados.md
 │
-├── avaliacao/
 └── README.md
 ```
 
@@ -56,15 +55,18 @@ SeuOnibus-SuaRota/
 
 | Módulo | Responsabilidade |
 |---|---|
-| Ônibus | Cadastro, consulta, atualização e remoção de veículos. |
-| Usuários | Gerenciamento de usuários e senhas protegidas com bcrypt. |
-| Rotas | Gerenciamento das rotas de transporte. |
-| Paradas | Cadastro e gerenciamento dos pontos de parada. |
-| Localização | Registro das coordenadas geográficas dos ônibus. |
+| Health (`/health`) | Verificação do status da aplicação e da conexão com o banco. |
+| Auth (`/auth`) | Autenticação via JWT e controle de acesso por papéis. |
+| Ônibus (`/onibus`) | Cadastro, consulta, atualização e remoção de veículos. |
+| Usuários (`/usuarios`) | Gerenciamento de usuários e permissões. |
+| Rotas (`/rotas`) | Gerenciamento das rotas de transporte. |
+| Paradas (`/paradas`) | Cadastro e gerenciamento dos pontos de parada. |
+| Localização (`/localizacoes`) | Registro e consulta de localizações, incluindo fluxo por RFID. |
+| Favoritos (`/favoritos`) | Gerenciamento de rotas favoritas por usuário. |
 
 ## 🗄️ Banco de dados
 
-O projeto utiliza PostgreSQL hospedado na plataforma Neon, com o Prisma ORM para comunicação entre a aplicação e o banco de dados.
+O projeto utiliza **PostgreSQL** com **TypeORM** para persistência de dados e controle de estrutura via migrations.
 
 As principais entidades são:
 
@@ -73,122 +75,15 @@ As principais entidades são:
 - **Parada**
 - **Localização**
 - **Usuário**
-- **UsuarioFavoritaRota**
+- **Favorito**
 
-A entidade `UsuarioFavoritaRota` representa o relacionamento muitos-para-muitos (N:N) entre usuários e rotas, permitindo que usuários mantenham rotas favoritas.
-
-### Variáveis de ambiente
-
-A conexão com o banco é configurada por meio de variáveis de ambiente no arquivo `.env`, localizado na pasta `backend`.
-
-Exemplo de configuração:
-
-```env
-DATABASE_URL="postgresql://USUARIO:SENHA@HOST/BANCO?sslmode=require"
-DIRECT_URL="postgresql://USUARIO:SENHA@HOST/BANCO?sslmode=require"
-```
-
-Substitua os valores de exemplo pelas credenciais fornecidas para o ambiente de desenvolvimento.
-
-**Importante:** nunca compartilhe ou envie o arquivo `.env` ao GitHub. Ele contém informações privadas de conexão.
-
-## 🚀 Como executar o projeto
-
-### 1. Clonar o repositório
-
-```bash
-git clone https://github.com/eduardoavv/SeuOnibus-SuaRota.git
-```
-
-### 2. Acessar o backend
-
-```bash
-cd SeuOnibus-SuaRota/backend
-```
-
-### 3. Instalar as dependências
-
-```bash
-npm install
-```
-
-### 4. Configurar as variáveis de ambiente
-
-Crie o arquivo `.env` na pasta `backend`, utilizando as variáveis `DATABASE_URL` e `DIRECT_URL`.
-
-### 5. Gerar o Prisma Client
-
-```bash
-npx prisma generate
-```
-
-### 6. Aplicar as migrations
-
-Para aplicar migrations já existentes no projeto:
-
-```bash
-npx prisma migrate deploy
-```
-
-Antes de executar esse comando no banco oficial, confirme que o histórico das migrations está validado e compatível com a estrutura existente.
-
-### 7. Popular o banco com dados de exemplo
-
-```bash
-npm run seed
-```
-
-O comando executa o arquivo `prisma/seed.js`, responsável por inserir dados de exemplo.
-
-**Atenção:** execute o seed somente em ambientes de desenvolvimento ou teste, nunca no banco de produção sem autorização e avaliação prévia.
-
-### 8. Iniciar a aplicação
-
-```bash
-npm run start:dev
-```
-
-Após iniciar, a API estará disponível em:
-
-```text
-http://localhost:3000
-```
-
-## 🧪 Testes e validação
-
-Os seguintes comandos estão disponíveis no backend:
-
-Executar testes:
-
-```bash
-npm test
-```
-
-Executar testes de integração:
-
-```bash
-npm run test:e2e
-```
-
-Verificar a compilação:
-
-```bash
-npm run build
-```
-
-Verificar o código:
-
-```bash
-npm run lint
-```
-
-Os resultados dos testes devem ser registrados na documentação do projeto após sua execução em um ambiente compatível.
+Para detalhes de configuração de variáveis de ambiente, migrations, seed e execução da API, consulte o [README do backend](./backend/README.md).
 
 ## 📚 Documentação complementar
 
 A pasta `docs/` contém a documentação técnica do projeto, incluindo:
 
-- `modelo-de-dados.md`: diagrama entidade-relacionamento, relacionamentos, chaves estrangeiras e regras de integridade.
+- `modelo-de-dados.md`: estrutura das entidades, relacionamentos, chaves estrangeiras e regras de integridade.
 
 ## 👥 Equipe de desenvolvimento
 
