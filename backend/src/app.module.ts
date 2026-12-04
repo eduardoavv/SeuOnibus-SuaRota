@@ -1,4 +1,3 @@
-
 import { Module } from '@nestjs/common';
 import { APP_FILTER } from '@nestjs/core';
 import { ConfigModule, ConfigService } from '@nestjs/config';
@@ -20,6 +19,7 @@ import { LocalizacaoModule } from './localizacao/localizacao.module.js';
 import { UsuariosModule } from './usuarios/usuarios.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { FavoritosModule } from './favoritos/favoritos.module.js';
+import { HealthModule } from './health/health.module.js';
 
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
@@ -33,22 +33,24 @@ import { AppService } from './app.service.js';
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
-      useFactory: (configService: ConfigService) => ({
-        type: 'postgres' as const,
-        url: configService.get<string>('DATABASE_URL'),
-        entities: [
-          Rota,
-          Onibus,
-          Parada,
-          Localizacao,
-          Usuario,
-          UsuarioFavoritaRota,
-        ],
-        synchronize: false,
-        ssl: {
-          rejectUnauthorized: false,
-        },
-      }),
+      useFactory: (configService: ConfigService) => {
+        const useSsl = configService.get<string>('DB_SSL') === 'true';
+
+        return {
+          type: 'postgres' as const,
+          url: configService.get<string>('DATABASE_URL'),
+          entities: [
+            Rota,
+            Onibus,
+            Parada,
+            Localizacao,
+            Usuario,
+            UsuarioFavoritaRota,
+          ],
+          synchronize: false,
+          ssl: useSsl ? { rejectUnauthorized: false } : false,
+        };
+      },
     }),
 
     OnibusModule,
@@ -58,6 +60,7 @@ import { AppService } from './app.service.js';
     UsuariosModule,
     AuthModule,
     FavoritosModule,
+    HealthModule,
   ],
   controllers: [AppController],
   providers: [
