@@ -5,8 +5,15 @@ import { UsuariosModule } from '../usuarios/usuarios.module.js';
 import { AuthService } from './auth.service.js';
 import { AuthController } from './auth.controller.js';
 import { StrategiesModule } from './strategies/strategies.module.js';
+import { ThrottlerModule } from '@nestjs/throttler';
 @Module({
   imports: [
+    ThrottlerModule.forRoot([
+  {
+    ttl: 60000,
+    limit: 5,
+  },
+]),
     UsuariosModule,
     JwtModule.registerAsync({
       imports: [ConfigModule],
@@ -29,5 +36,6 @@ import { StrategiesModule } from './strategies/strategies.module.js';
   controllers: [AuthController],
   providers: [AuthService],
   exports: [AuthService, JwtModule],
+  
 })
 export class AuthModule {}
