@@ -33,24 +33,24 @@ import { AppService } from './app.service.js';
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
-      useFactory: (configService: ConfigService) => {
-        const useSsl = configService.get<string>('DB_SSL') === 'true';
-
-        return {
-          type: 'postgres' as const,
-          url: configService.get<string>('DATABASE_URL'),
-          entities: [
-            Rota,
-            Onibus,
-            Parada,
-            Localizacao,
-            Usuario,
-            UsuarioFavoritaRota,
-          ],
-          synchronize: false,
-          ssl: useSsl ? { rejectUnauthorized: false } : false,
-        };
-      },
+      useFactory: (configService: ConfigService) => ({
+        type: 'postgres' as const,
+        url: configService.get<string>('DATABASE_URL'),
+        ssl:
+          configService.get<string>('DB_SSL') === 'true'
+              ? { rejectUnauthorized: false }
+              : false,
+        entities: [
+          Rota,
+          Onibus,
+          Parada,
+          Localizacao,
+          Usuario,
+          UsuarioFavoritaRota,
+        ],
+        synchronize: false,
+        logging: true,
+      }),
     }),
 
     OnibusModule,

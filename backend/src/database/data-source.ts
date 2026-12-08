@@ -1,4 +1,3 @@
-
 import 'dotenv/config';
 
 import { DataSource } from 'typeorm';
@@ -17,7 +16,10 @@ const useSsl = process.env.DB_SSL === 'true';
 export const AppDataSource = new DataSource({
   type: 'postgres',
   url: process.env.DIRECT_URL || process.env.DATABASE_URL,
-
+  ssl:
+    process.env.DB_SSL === 'true'
+      ? { rejectUnauthorized: false }
+      : false,
   entities: [
     Rota,
     Onibus,
@@ -31,5 +33,5 @@ export const AppDataSource = new DataSource({
 
   synchronize: false,
 
-  ssl: useSsl ? { rejectUnauthorized: false } : false,
+  logging: true,
 });
