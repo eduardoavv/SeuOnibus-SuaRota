@@ -14,4 +14,15 @@ export class AppController {
   getHello(): string {
     return this.appService.getHello();
   }
+
+  @Get('health')
+  @ApiOperation({ summary: 'Verificar a saúde da API' })
+  @ApiResponse({ status: 200, description: 'API funcionando.' })
+  getHealth() {
+    return {
+      status: 'ok',
+      message: 'API funcionando!',
+      timestamp: new Date().toISOString(),
+    };
+  }
 }
