@@ -13,6 +13,7 @@ import {
   BadRequestException,
 } from '@nestjs/common';
 
+import { ApiBearerAuth } from '@nestjs/swagger';
 import { FavoritosService } from './favoritos.service.js';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 
@@ -21,6 +22,7 @@ interface UsuarioAutenticado {
 }
 
 @Controller('favoritos')
+@ApiBearerAuth()
 @UseGuards(JwtAuthGuard)
 export class FavoritosController {
   constructor(

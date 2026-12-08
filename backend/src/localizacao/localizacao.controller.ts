@@ -11,7 +11,9 @@ import {
   Query,
   UseGuards,
 } from '@nestjs/common';
+
 import {
+  ApiBearerAuth,
   ApiOperation,
   ApiParam,
   ApiQuery,
@@ -30,6 +32,7 @@ import { Roles } from '../auth/roles.decorator.js';
 import { TipoUsuario } from '../database/entities/enums.js';
 
 @ApiTags('Localização')
+@ApiBearerAuth()
 @Controller('localizacoes')
 @UseGuards(JwtAuthGuard, RolesGuard)
 export class LocalizacaoController {
