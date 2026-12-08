@@ -524,6 +524,11 @@
             "description": "Dados inválidos."
           }
         },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
         "summary": "Registrar uma nova localização",
         "tags": [
           "Localização"
@@ -565,6 +570,11 @@
             "description": "Lista de localizações retornada com sucesso."
           }
         },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
         "summary": "Listar localizações com filtros e paginação",
         "tags": [
           "Localização"
@@ -593,6 +603,11 @@
             "description": "Localização não encontrada."
           }
         },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
         "summary": "Buscar localização pelo ID",
         "tags": [
           "Localização"
@@ -629,6 +644,11 @@
             "description": "Localização não encontrada."
           }
         },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
         "summary": "Atualizar uma localização",
         "tags": [
           "Localização"
@@ -655,6 +675,11 @@
             "description": "Localização não encontrada."
           }
         },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
         "summary": "Excluir uma localização",
         "tags": [
           "Localização"
@@ -680,6 +705,11 @@
             "description": "Localização RFID registrada."
           }
         },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
         "summary": "Registrar localização por identificação RFID",
         "tags": [
           "Localização"
@@ -705,6 +735,11 @@
             "description": "Última localização encontrada."
           }
         },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
         "summary": "Buscar última localização pelo RFID",
         "tags": [
           "Localização"
@@ -884,6 +919,11 @@
             "description": ""
           }
         },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
         "tags": [
           "Favoritos"
         ]
@@ -905,6 +945,11 @@
             "description": ""
           }
         },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
         "tags": [
           "Favoritos"
         ]
@@ -926,6 +971,11 @@
             "description": ""
           }
         },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
         "tags": [
           "Favoritos"
         ]
@@ -940,6 +990,11 @@
             "description": ""
           }
         },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
         "tags": [
           "Favoritos"
         ]
