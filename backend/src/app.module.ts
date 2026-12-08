@@ -43,9 +43,7 @@ import { AppService } from './app.service.js';
           UsuarioFavoritaRota,
         ],
         synchronize: false,
-        ssl: {
-          rejectUnauthorized: false,
-        },
+        logging: true,
       }),
     }),
 
