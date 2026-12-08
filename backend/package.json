@@ -23,7 +23,9 @@
     "migration:run": "typeorm migration:run -d dist/database/data-source.js",
     "migration:revert": "typeorm migration:revert -d dist/database/data-source.js",
     "migration:show": "typeorm migration:show -d dist/database/data-source.js",
-    "seed": "node dist/database/seed.js"
+    "seed": "node dist/database/seed.js",
+    "gerar:schema": "npm run build && node dist/gerar-schema.js",
+    "contrato:verificar": "npm run gerar:schema && git diff --exit-code openapi.json"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",
