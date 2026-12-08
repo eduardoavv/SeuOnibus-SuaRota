@@ -9,6 +9,7 @@ import {
   Post,
   Put,
   Query,
+  UseGuards,
 } from '@nestjs/common';
 import {
   ApiOperation,
@@ -26,7 +27,6 @@ import { UpdateRotasDto } from './dto/update-rotas.dto.js';
 @Controller('rotas')
 export class RotasController {
   constructor(private readonly rotasService: RotasService) {}
-
   @Post()
   @ApiOperation({ summary: 'Cadastrar uma nova rota' })
   @ApiResponse({ status: 201, description: 'Rota cadastrada com sucesso.' })
@@ -34,7 +34,6 @@ export class RotasController {
   create(@Body() body: CreateRotasDto) {
     return this.rotasService.create(body);
   }
-
   @Get()
   @ApiOperation({ summary: 'Listar rotas com filtros e paginação' })
   @ApiQuery({ name: 'page', required: false, description: 'Número da página' })
@@ -52,7 +51,6 @@ export class RotasController {
       nome,
     });
   }
-
   @Get(':id')
   @ApiOperation({ summary: 'Buscar rota pelo ID' })
   @ApiParam({ name: 'id', description: 'Identificador da rota' })
@@ -61,7 +59,6 @@ export class RotasController {
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.rotasService.findOne(id);
   }
-
   @Put(':id')
   @ApiOperation({ summary: 'Atualizar uma rota existente' })
   @ApiParam({ name: 'id', description: 'Identificador da rota' })
@@ -73,7 +70,6 @@ export class RotasController {
   ) {
     return this.rotasService.update(id, body);
   }
-
   @Delete(':id')
   @ApiOperation({ summary: 'Excluir uma rota' })
   @ApiParam({ name: 'id', description: 'Identificador da rota' })

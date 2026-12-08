@@ -2,25 +2,25 @@
 
 **Seu ônibus. Sua rota. Seu tempo.**
 
-O **No Ponto** é um sistema desenvolvido para acompanhar ônibus públicos e escolares, permitindo o gerenciamento de veículos, rotas, paradas, usuários e localizações. O objetivo é facilitar o acompanhamento dos transportes e oferecer informações que ajudem os passageiros a organizar melhor seus deslocamentos.
+O **No Ponto** é um sistema desenvolvido para acompanhar ônibus públicos e escolares, permitindo o gerenciamento de veículos, rotas, paradas, usuários, favoritos e registros de localização com suporte a checkpoints RFID. O objetivo é facilitar o acompanhamento dos transportes e oferecer informações que ajudem os passageiros a organizar melhor seus deslocamentos.
 
 ## 🎯 Objetivos do projeto
 
 - Gerenciar os ônibus cadastrados no sistema.
-- Identificar veículos por meio de RFID.
+- Identificar veículos e registrar passagens por meio de RFID.
 - Cadastrar e organizar rotas e paradas.
-- Registrar a localização dos ônibus por GPS.
-- Gerenciar os usuários da plataforma.
+- Registrar e consultar a localização dos ônibus.
+- Gerenciar usuários, autenticação/autorização e rotas favoritas.
 
 ## 🛠️ Tecnologias utilizadas
 
 - **TypeScript** — linguagem de programação.
 - **Node.js** — ambiente de execução.
-- **NestJS** — framework para desenvolvimento do backend.
-- **Prisma ORM** — gerenciamento e comunicação com o banco de dados.
-- **PostgreSQL** — sistema gerenciador de banco de dados.
-- **Neon** — serviço de PostgreSQL em nuvem.
-- **bcrypt** — proteção de senhas.
+- **NestJS** — framework do backend.
+- **TypeORM** — ORM e gerenciamento de entidades e migrations.
+- **PostgreSQL** — sistema gerenciador de banco de dados (local ou hospedado na nuvem, como no Neon).
+- **JWT / Passport** — autenticação e controle de acesso por papéis.
+- **Helmet e CORS** — proteção HTTP e controle de origem (`FRONTEND_URL`).
 
 ## 📁 Estrutura do projeto
 
@@ -28,23 +28,26 @@ O **No Ponto** é um sistema desenvolvido para acompanhar ônibus públicos e es
 SeuOnibus-SuaRota/
 │
 ├── backend/
-│   ├── prisma/
-│   │   ├── migrations/
-│   │   └── schema.prisma
+│   ├── src/
+│   │   ├── auth/
+│   │   ├── database/
+│   │   ├── favoritos/
+│   │   ├── health/
+│   │   ├── localizacao/
+│   │   ├── onibus/
+│   │   ├── paradas/
+│   │   ├── rotas/
+│   │   ├── usuarios/
+│   │   ├── app.module.ts
+│   │   └── main.ts
 │   │
-│   └── src/
-│       ├── onibus/
-│       ├── usuarios/
-│       ├── rotas/
-│       ├── paradas/
-│       ├── localizacao/
-│       ├── prisma/
-│       ├── app.module.ts
-│       └── main.ts
+│   ├── package.json
+│   ├── package-lock.json
+│   └── README.md
 │
 ├── docs/
-├── avaliacao/
-├── package.json
+│   └── modelo-de-dados.md
+│
 └── README.md
 ```
 
@@ -52,95 +55,43 @@ SeuOnibus-SuaRota/
 
 | Módulo | Responsabilidade |
 |---|---|
-| **Ônibus** | Cadastro, consulta, atualização e remoção de ônibus. |
-| **Usuários** | Gerenciamento dos usuários e proteção das senhas com bcrypt. |
-| **Rotas** | Gerenciamento das rotas dos veículos. |
-| **Paradas** | Cadastro e gerenciamento dos pontos de parada. |
-| **Localização** | Registro das coordenadas geográficas dos ônibus. |
+| Health (`/health`) | Verificação do status da aplicação e da conexão com o banco. |
+| Auth (`/auth`) | Autenticação via JWT e controle de acesso por papéis. |
+| Ônibus (`/onibus`) | Cadastro, consulta, atualização e remoção de veículos. |
+| Usuários (`/usuarios`) | Gerenciamento de usuários e permissões. |
+| Rotas (`/rotas`) | Gerenciamento das rotas de transporte. |
+| Paradas (`/paradas`) | Cadastro e gerenciamento dos pontos de parada. |
+| Localização (`/localizacoes`) | Registro e consulta de localizações, incluindo fluxo por RFID. |
+| Favoritos (`/favoritos`) | Gerenciamento de rotas favoritas por usuário. |
 
 ## 🗄️ Banco de dados
 
-O projeto utiliza PostgreSQL hospedado na plataforma Neon, com o Prisma ORM para realizar a comunicação entre a aplicação e o banco de dados.
+O projeto utiliza **PostgreSQL** com **TypeORM** para persistência de dados e controle de estrutura via migrations.
 
 As principais entidades são:
 
-- Rota
-- Ônibus
-- Parada
-- Localização
-- Usuário
+- **Rota**
+- **Ônibus**
+- **Parada**
+- **Localização**
+- **Usuário**
+- **Favorito**
 
-A conexão com o banco é configurada por meio de variáveis de ambiente, armazenadas no arquivo `.env`.
+Para detalhes de configuração de variáveis de ambiente, migrations, seed e execução da API, consulte o [README do backend](./backend/README.md).
 
-**Importante:** o arquivo `.env` não deve ser enviado ao GitHub, pois contém informações privadas de conexão. Utilize um arquivo `.env.example` para apresentar as variáveis necessárias sem expor credenciais.
+## 📚 Documentação complementar
 
-## 🚀 Como executar o projeto
+A pasta `docs/` contém a documentação técnica do projeto, incluindo:
 
-### 1. Clonar o repositório
-
-```bash
-git clone https://github.com/eduardoavv/SeuOnibus-SuaRota.git
-```
-
-### 2. Entrar na pasta do backend
-
-```bash
-cd SeuOnibus-SuaRota/backend
-```
-
-### 3. Instalar as dependências
-
-```bash
-npm install
-```
-
-### 4. Configurar as variáveis de ambiente
-
-Crie o arquivo `.env` com as configurações de conexão com o banco PostgreSQL/Neon.
-
-### 5. Gerar o Prisma Client
-
-```bash
-npx prisma generate
-```
-
-### 6. Executar a aplicação
-
-```bash
-npm run start:dev
-```
-
-Após iniciar, a API estará disponível em:
-
-```text
-http://localhost:3000
-```
-
-## 🧪 Testes
-
-Para executar os testes:
-
-```bash
-npm test
-```
-
-Para verificar a compilação:
-
-```bash
-npm run build
-```
+- `modelo-de-dados.md`: estrutura das entidades, relacionamentos, chaves estrangeiras e regras de integridade.
 
 ## 👥 Equipe de desenvolvimento
 
 - **Eduardo Artur**
-- **Emerson Souza**
+- **Emerson Sousa**
 - **Marjory Leticia**
 
 Projeto desenvolvido em equipe como atividade acadêmica do curso de Análise e Desenvolvimento de Sistemas.
-
-## 📚 Documentação
-
-A documentação complementar do projeto está disponível na pasta `docs/`.
 
 ---
 

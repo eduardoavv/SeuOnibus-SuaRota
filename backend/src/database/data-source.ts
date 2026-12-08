@@ -11,6 +11,8 @@ import {
   UsuarioFavoritaRota,
 } from './entities/index.js';
 
+const useSsl = process.env.DB_SSL === 'true';
+
 export const AppDataSource = new DataSource({
   type: 'postgres',
   url: process.env.DIRECT_URL || process.env.DATABASE_URL,

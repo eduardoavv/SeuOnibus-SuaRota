@@ -1,5 +1,4 @@
-
-import {
+﻿import {
   Body,
   Controller,
   Delete,
@@ -9,6 +8,7 @@ import {
   Patch,
   Post,
   Query,
+  UseGuards,
 } from '@nestjs/common';
 import {
   ApiOperation,
@@ -26,7 +26,6 @@ import { UpdateOnibusDto } from './dto/update-onibus.dto.js';
 @Controller('onibus')
 export class OnibusController {
   constructor(private readonly onibusService: OnibusService) {}
-
   @Post()
   @ApiOperation({ summary: 'Cadastrar um novo ônibus' })
   @ApiResponse({ status: 201, description: 'Ônibus cadastrado com sucesso.' })
@@ -34,7 +33,6 @@ export class OnibusController {
   create(@Body() createOnibusDto: CreateOnibusDto) {
     return this.onibusService.create(createOnibusDto);
   }
-
   @Get()
   @ApiOperation({ summary: 'Listar ônibus com filtros e paginação' })
   @ApiQuery({ name: 'page', required: false, description: 'Número da página' })
@@ -55,7 +53,6 @@ export class OnibusController {
       placa,
     });
   }
-
   @Get(':id')
   @ApiOperation({ summary: 'Buscar ônibus pelo ID' })
   @ApiParam({ name: 'id', description: 'Identificador do ônibus' })
@@ -64,7 +61,6 @@ export class OnibusController {
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.onibusService.findOne(id);
   }
-
   @Patch(':id')
   @ApiOperation({ summary: 'Atualizar dados de um ônibus' })
   @ApiParam({ name: 'id', description: 'Identificador do ônibus' })
@@ -76,7 +72,6 @@ export class OnibusController {
   ) {
     return this.onibusService.update(id, updateOnibusDto);
   }
-
   @Delete(':id')
   @ApiOperation({ summary: 'Excluir um ônibus' })
   @ApiParam({ name: 'id', description: 'Identificador do ônibus' })

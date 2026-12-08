@@ -41,7 +41,6 @@ import {
       response.status(status).json({
         statusCode: status,
         message,
-        erro: codigo ?? 'UNKNOWN',
         timestamp: new Date().toISOString(),
       });
     }

@@ -1,4 +1,3 @@
-
 import { Module } from '@nestjs/common';
 import { APP_FILTER } from '@nestjs/core';
 import { ConfigModule, ConfigService } from '@nestjs/config';
@@ -18,6 +17,9 @@ import { RotasModule } from './rotas/rotas.module.js';
 import { OnibusModule } from './onibus/onibus.module.js';
 import { LocalizacaoModule } from './localizacao/localizacao.module.js';
 import { UsuariosModule } from './usuarios/usuarios.module.js';
+import { AuthModule } from './auth/auth.module.js';
+import { FavoritosModule } from './favoritos/favoritos.module.js';
+import { HealthModule } from './health/health.module.js';
 
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
@@ -56,6 +58,9 @@ import { AppService } from './app.service.js';
     RotasModule,
     LocalizacaoModule,
     UsuariosModule,
+    AuthModule,
+    FavoritosModule,
+    HealthModule,
   ],
   controllers: [AppController],
   providers: [

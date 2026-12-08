@@ -56,34 +56,46 @@ export class UsuariosService {
   }
 
   async listar() {
-    return this.usuarioRepository.find({
-      select: {
-        id: true,
-        nome: true,
-        email: true,
-        tipo: true,
-      },
-      order: { nome: 'ASC' },
-    });
-  }
+  const usuarios = await this.usuarioRepository.find({
+    select: {
+      id: true,
+      nome: true,
+      email: true,
+      tipo: true,
+    },
+    order: { nome: 'ASC' },
+  });
+
+  return usuarios.map((usuario) => ({
+    id: usuario.id,
+    nome: usuario.nome,
+    email: usuario.email,
+    tipo: usuario.tipo,
+  }));
+}
 
   async buscarPorId(id: number) {
-    const usuario = await this.usuarioRepository.findOne({
-      where: { id },
-      select: {
-        id: true,
-        nome: true,
-        email: true,
-        tipo: true,
-      },
-    });
+  const usuario = await this.usuarioRepository.findOne({
+    where: { id },
+    select: {
+      id: true,
+      nome: true,
+      email: true,
+      tipo: true,
+    },
+  });
 
-    if (!usuario) {
-      throw new NotFoundException('Usuário não encontrado.');
-    }
-
-    return usuario;
+  if (!usuario) {
+    throw new NotFoundException('Usuário não encontrado.');
   }
+
+  return {
+    id: usuario.id,
+    nome: usuario.nome,
+    email: usuario.email,
+    tipo: usuario.tipo,
+  };
+}
 
   async atualizar(id: number, dados: AtualizarUsuarioDto) {
     const usuario = await this.usuarioRepository.findOneBy({ id });
@@ -141,4 +153,17 @@ export class UsuariosService {
       mensagem: 'Usuário excluído com sucesso.',
     };
   }
+  async buscarPorEmail(email: string) {
+  const usuario = await this.usuarioRepository.findOne({
+    where: { email },
+    select: {
+      id: true,
+      nome: true,
+      email: true,
+      tipo: true,
+    },
+  });
+
+  return usuario;
+}
 }

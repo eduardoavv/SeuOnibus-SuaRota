@@ -1,5 +1,4 @@
-
-import {
+﻿import {
   Body,
   Controller,
   Delete,
@@ -9,6 +8,7 @@ import {
   Post,
   Put,
   Query,
+  UseGuards,
 } from '@nestjs/common';
 import {
   ApiOperation,
@@ -26,7 +26,6 @@ import { UpdateParadaDto } from './dto/update-parada.dto.js';
 @Controller('paradas')
 export class ParadasController {
   constructor(private readonly paradasService: ParadasService) {}
-
   @Get()
   @ApiOperation({ summary: 'Listar paradas com filtros e paginação' })
   @ApiQuery({ name: 'page', required: false, description: 'Número da página' })
@@ -40,7 +39,6 @@ export class ParadasController {
   ) {
     return this.paradasService.findAll({ page, limit, nome });
   }
-
   @Get(':id')
   @ApiOperation({ summary: 'Buscar parada pelo ID' })
   @ApiParam({ name: 'id', description: 'Identificador da parada' })
@@ -49,7 +47,6 @@ export class ParadasController {
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.paradasService.findOne(id);
   }
-
   @Post()
   @ApiOperation({ summary: 'Cadastrar uma nova parada' })
   @ApiResponse({ status: 201, description: 'Parada cadastrada com sucesso.' })
@@ -57,7 +54,6 @@ export class ParadasController {
   create(@Body() data: CreateParadaDto) {
     return this.paradasService.create(data);
   }
-
   @Put(':id')
   @ApiOperation({ summary: 'Atualizar uma parada existente' })
   @ApiParam({ name: 'id', description: 'Identificador da parada' })
@@ -69,7 +65,6 @@ export class ParadasController {
   ) {
     return this.paradasService.update(id, data);
   }
-
   @Delete(':id')
   @ApiOperation({ summary: 'Excluir uma parada' })
   @ApiParam({ name: 'id', description: 'Identificador da parada' })

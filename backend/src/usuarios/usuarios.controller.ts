@@ -8,6 +8,7 @@ import {
   Body,
   Param,
   ParseIntPipe,
+  UseGuards,
 } from '@nestjs/common';
 import {
   ApiOperation,
@@ -24,7 +25,6 @@ import { AtualizarUsuarioDto } from './dto/atualizar-usuario.dto.js';
 @Controller('usuarios')
 export class UsuariosController {
   constructor(private readonly usuariosService: UsuariosService) {}
-
   @Post()
   @ApiOperation({ summary: 'Cadastrar um novo usuário' })
   @ApiResponse({ status: 201, description: 'Usuário cadastrado com sucesso.' })
@@ -32,14 +32,12 @@ export class UsuariosController {
   criar(@Body() dados: CriarUsuarioDto) {
     return this.usuariosService.criar(dados);
   }
-
   @Get()
   @ApiOperation({ summary: 'Listar todos os usuários' })
   @ApiResponse({ status: 200, description: 'Lista de usuários retornada com sucesso.' })
   listar() {
     return this.usuariosService.listar();
   }
-
   @Get(':id')
   @ApiOperation({ summary: 'Buscar usuário pelo ID' })
   @ApiParam({ name: 'id', description: 'Identificador do usuário' })
@@ -48,7 +46,6 @@ export class UsuariosController {
   buscarPorId(@Param('id', ParseIntPipe) id: number) {
     return this.usuariosService.buscarPorId(id);
   }
-
   @Put(':id')
   @ApiOperation({ summary: 'Atualizar dados de um usuário' })
   @ApiParam({ name: 'id', description: 'Identificador do usuário' })
@@ -60,7 +57,6 @@ export class UsuariosController {
   ) {
     return this.usuariosService.atualizar(id, dados);
   }
-
   @Delete(':id')
   @ApiOperation({ summary: 'Excluir um usuário' })
   @ApiParam({ name: 'id', description: 'Identificador do usuário' })
