@@ -1,4 +1,10 @@
 {
+  "name": "seuonibus-suarota",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "pacotes/*"
+  ],
   "dependencies": {
     "dotenv": "^17.4.2"
   }
