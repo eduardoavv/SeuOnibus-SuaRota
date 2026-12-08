@@ -11,6 +11,10 @@ jobs:
     name: Testes, build e contrato
     runs-on: ubuntu-latest
 
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      JWT_SECRET: ${{ secrets.JWT_SECRET }}
+
     steps:
       - name: Baixar código
         uses: actions/checkout@v4
