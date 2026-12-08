@@ -34,6 +34,10 @@ import { AppService } from './app.service.js';
       useFactory: (configService: ConfigService) => ({
         type: 'postgres' as const,
         url: configService.get<string>('DATABASE_URL'),
+        ssl:
+          configService.get<string>('DB_SSL') === 'true'
+              ? { rejectUnauthorized: false }
+              : false,
         entities: [
           Rota,
           Onibus,

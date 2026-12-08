@@ -1,3 +1,4 @@
+
 import {
   Controller,
   Get,
@@ -8,31 +9,51 @@ import {
   Param,
   ParseIntPipe,
 } from '@nestjs/common';
+import {
+  ApiOperation,
+  ApiParam,
+  ApiResponse,
+  ApiTags,
+} from '@nestjs/swagger';
 
 import { UsuariosService } from './usuarios.service.js';
 import { CriarUsuarioDto } from './dto/criar-usuario.dto.js';
 import { AtualizarUsuarioDto } from './dto/atualizar-usuario.dto.js';
 
+@ApiTags('Usuários')
 @Controller('usuarios')
 export class UsuariosController {
   constructor(private readonly usuariosService: UsuariosService) {}
 
   @Post()
+  @ApiOperation({ summary: 'Cadastrar um novo usuário' })
+  @ApiResponse({ status: 201, description: 'Usuário cadastrado com sucesso.' })
+  @ApiResponse({ status: 400, description: 'Dados inválidos.' })
   criar(@Body() dados: CriarUsuarioDto) {
     return this.usuariosService.criar(dados);
   }
 
   @Get()
+  @ApiOperation({ summary: 'Listar todos os usuários' })
+  @ApiResponse({ status: 200, description: 'Lista de usuários retornada com sucesso.' })
   listar() {
     return this.usuariosService.listar();
   }
 
   @Get(':id')
+  @ApiOperation({ summary: 'Buscar usuário pelo ID' })
+  @ApiParam({ name: 'id', description: 'Identificador do usuário' })
+  @ApiResponse({ status: 200, description: 'Usuário encontrado.' })
+  @ApiResponse({ status: 404, description: 'Usuário não encontrado.' })
   buscarPorId(@Param('id', ParseIntPipe) id: number) {
     return this.usuariosService.buscarPorId(id);
   }
 
   @Put(':id')
+  @ApiOperation({ summary: 'Atualizar dados de um usuário' })
+  @ApiParam({ name: 'id', description: 'Identificador do usuário' })
+  @ApiResponse({ status: 200, description: 'Usuário atualizado com sucesso.' })
+  @ApiResponse({ status: 404, description: 'Usuário não encontrado.' })
   atualizar(
     @Param('id', ParseIntPipe) id: number,
     @Body() dados: AtualizarUsuarioDto,
@@ -41,6 +62,10 @@ export class UsuariosController {
   }
 
   @Delete(':id')
+  @ApiOperation({ summary: 'Excluir um usuário' })
+  @ApiParam({ name: 'id', description: 'Identificador do usuário' })
+  @ApiResponse({ status: 200, description: 'Usuário excluído com sucesso.' })
+  @ApiResponse({ status: 404, description: 'Usuário não encontrado.' })
   excluir(@Param('id', ParseIntPipe) id: number) {
     return this.usuariosService.excluir(id);
   }

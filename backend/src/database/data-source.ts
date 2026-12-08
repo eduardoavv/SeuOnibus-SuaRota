@@ -14,7 +14,10 @@ import {
 export const AppDataSource = new DataSource({
   type: 'postgres',
   url: process.env.DIRECT_URL || process.env.DATABASE_URL,
-
+  ssl:
+    process.env.DB_SSL === 'true'
+      ? { rejectUnauthorized: false }
+      : false,
   entities: [
     Rota,
     Onibus,

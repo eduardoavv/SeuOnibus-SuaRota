@@ -10,16 +10,29 @@ import {
   Put,
   Query,
 } from '@nestjs/common';
+import {
+  ApiOperation,
+  ApiParam,
+  ApiQuery,
+  ApiResponse,
+  ApiTags,
+} from '@nestjs/swagger';
 
 import { ParadasService } from './paradas.service.js';
 import { CreateParadaDto } from './dto/create-parada.dto.js';
 import { UpdateParadaDto } from './dto/update-parada.dto.js';
 
+@ApiTags('Paradas')
 @Controller('paradas')
 export class ParadasController {
   constructor(private readonly paradasService: ParadasService) {}
 
   @Get()
+  @ApiOperation({ summary: 'Listar paradas com filtros e paginação' })
+  @ApiQuery({ name: 'page', required: false, description: 'Número da página' })
+  @ApiQuery({ name: 'limit', required: false, description: 'Quantidade por página' })
+  @ApiQuery({ name: 'nome', required: false, description: 'Filtrar pelo nome da parada' })
+  @ApiResponse({ status: 200, description: 'Lista de paradas retornada com sucesso.' })
   findAll(
     @Query('page') page?: string,
     @Query('limit') limit?: string,
@@ -29,16 +42,27 @@ export class ParadasController {
   }
 
   @Get(':id')
+  @ApiOperation({ summary: 'Buscar parada pelo ID' })
+  @ApiParam({ name: 'id', description: 'Identificador da parada' })
+  @ApiResponse({ status: 200, description: 'Parada encontrada.' })
+  @ApiResponse({ status: 404, description: 'Parada não encontrada.' })
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.paradasService.findOne(id);
   }
 
   @Post()
+  @ApiOperation({ summary: 'Cadastrar uma nova parada' })
+  @ApiResponse({ status: 201, description: 'Parada cadastrada com sucesso.' })
+  @ApiResponse({ status: 400, description: 'Dados inválidos.' })
   create(@Body() data: CreateParadaDto) {
     return this.paradasService.create(data);
   }
 
   @Put(':id')
+  @ApiOperation({ summary: 'Atualizar uma parada existente' })
+  @ApiParam({ name: 'id', description: 'Identificador da parada' })
+  @ApiResponse({ status: 200, description: 'Parada atualizada com sucesso.' })
+  @ApiResponse({ status: 404, description: 'Parada não encontrada.' })
   update(
     @Param('id', ParseIntPipe) id: number,
     @Body() data: UpdateParadaDto,
@@ -47,6 +71,10 @@ export class ParadasController {
   }
 
   @Delete(':id')
+  @ApiOperation({ summary: 'Excluir uma parada' })
+  @ApiParam({ name: 'id', description: 'Identificador da parada' })
+  @ApiResponse({ status: 200, description: 'Parada excluída com sucesso.' })
+  @ApiResponse({ status: 404, description: 'Parada não encontrada.' })
   remove(@Param('id', ParseIntPipe) id: number) {
     return this.paradasService.remove(id);
   }
