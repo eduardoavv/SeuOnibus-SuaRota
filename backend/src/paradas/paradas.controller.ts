@@ -1,4 +1,5 @@
-﻿import {
+﻿
+import {
   Body,
   Controller,
   Delete,
@@ -22,10 +23,16 @@ import { ParadasService } from './paradas.service.js';
 import { CreateParadaDto } from './dto/create-parada.dto.js';
 import { UpdateParadaDto } from './dto/update-parada.dto.js';
 
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
+import { RolesGuard } from '../auth/roles.guard.js';
+import { Roles } from '../auth/roles.decorator.js';
+import { TipoUsuario } from '../database/entities/enums.js';
+
 @ApiTags('Paradas')
 @Controller('paradas')
 export class ParadasController {
   constructor(private readonly paradasService: ParadasService) {}
+
   @Get()
   @ApiOperation({ summary: 'Listar paradas com filtros e paginação' })
   @ApiQuery({ name: 'page', required: false, description: 'Número da página' })
@@ -39,6 +46,7 @@ export class ParadasController {
   ) {
     return this.paradasService.findAll({ page, limit, nome });
   }
+
   @Get(':id')
   @ApiOperation({ summary: 'Buscar parada pelo ID' })
   @ApiParam({ name: 'id', description: 'Identificador da parada' })
@@ -47,14 +55,20 @@ export class ParadasController {
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.paradasService.findOne(id);
   }
+
   @Post()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(TipoUsuario.ADMIN)
   @ApiOperation({ summary: 'Cadastrar uma nova parada' })
   @ApiResponse({ status: 201, description: 'Parada cadastrada com sucesso.' })
   @ApiResponse({ status: 400, description: 'Dados inválidos.' })
   create(@Body() data: CreateParadaDto) {
     return this.paradasService.create(data);
   }
+
   @Put(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(TipoUsuario.ADMIN)
   @ApiOperation({ summary: 'Atualizar uma parada existente' })
   @ApiParam({ name: 'id', description: 'Identificador da parada' })
   @ApiResponse({ status: 200, description: 'Parada atualizada com sucesso.' })
@@ -65,7 +79,10 @@ export class ParadasController {
   ) {
     return this.paradasService.update(id, data);
   }
+
   @Delete(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(TipoUsuario.ADMIN)
   @ApiOperation({ summary: 'Excluir uma parada' })
   @ApiParam({ name: 'id', description: 'Identificador da parada' })
   @ApiResponse({ status: 200, description: 'Parada excluída com sucesso.' })

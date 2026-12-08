@@ -9,6 +9,7 @@ import {
   Post,
   Put,
   Query,
+  UseGuards,
 } from '@nestjs/common';
 import {
   ApiOperation,
@@ -21,15 +22,23 @@ import {
 import { LocalizacaoService } from './localizacao.service.js';
 import { CreateLocalizacaoDto } from './dto/create-localizacao.dto.js';
 import { UpdateLocalizacaoDto } from './dto/update-localizacao.dto.js';
+import { CreateLocalizacaoRfidDto } from './dto/create-localizacao-rfid.dto.js';
+
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
+import { RolesGuard } from '../auth/roles.guard.js';
+import { Roles } from '../auth/roles.decorator.js';
+import { TipoUsuario } from '../database/entities/enums.js';
 
 @ApiTags('Localização')
 @Controller('localizacoes')
+@UseGuards(JwtAuthGuard, RolesGuard)
 export class LocalizacaoController {
   constructor(
     private readonly localizacaoService: LocalizacaoService,
   ) {}
 
   @Post()
+  @Roles(TipoUsuario.ADMIN)
   @ApiOperation({ summary: 'Registrar uma nova localização' })
   @ApiResponse({ status: 201, description: 'Localização registrada com sucesso.' })
   @ApiResponse({ status: 400, description: 'Dados inválidos.' })
@@ -64,7 +73,27 @@ export class LocalizacaoController {
     return this.localizacaoService.findOne(id);
   }
 
+  @Post('rfid')
+  @Roles(TipoUsuario.ADMIN)
+  @ApiOperation({ summary: 'Registrar localização por identificação RFID' })
+  @ApiResponse({ status: 201, description: 'Localização RFID registrada.' })
+  createByRfid(@Body() data: CreateLocalizacaoRfidDto) {
+    return this.localizacaoService.createByRfid(data);
+  }
+
+  @Get('rfid/:identificacaoRFID/ultima')
+  @Roles(TipoUsuario.ADMIN)
+  @ApiOperation({ summary: 'Buscar última localização pelo RFID' })
+  @ApiParam({ name: 'identificacaoRFID', description: 'Identificação RFID do ônibus' })
+  @ApiResponse({ status: 200, description: 'Última localização encontrada.' })
+  findLatestByRfid(
+    @Param('identificacaoRFID') identificacaoRFID: string,
+  ) {
+    return this.localizacaoService.findLatestByRfid(identificacaoRFID);
+  }
+
   @Put(':id')
+  @Roles(TipoUsuario.ADMIN)
   @ApiOperation({ summary: 'Atualizar uma localização' })
   @ApiParam({ name: 'id', description: 'Identificador da localização' })
   @ApiResponse({ status: 200, description: 'Localização atualizada com sucesso.' })
@@ -77,6 +106,7 @@ export class LocalizacaoController {
   }
 
   @Delete(':id')
+  @Roles(TipoUsuario.ADMIN)
   @ApiOperation({ summary: 'Excluir uma localização' })
   @ApiParam({ name: 'id', description: 'Identificador da localização' })
   @ApiResponse({ status: 200, description: 'Localização excluída com sucesso.' })
