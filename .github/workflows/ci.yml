@@ -1,5 +1,4 @@
-
-name: CI - Backend
+﻿name: CI - Backend
 
 on:
   push:
@@ -38,3 +37,6 @@ jobs:
 
       - name: Compilar backend
         run: npm run build
+
+      - name: Contrato OpenAPI em dia
+        run: npm run contrato:verificar
