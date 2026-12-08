@@ -8,12 +8,8 @@ on:
 
 jobs:
   qualidade:
-    name: Testes e build
+    name: Testes, build e contrato
     runs-on: ubuntu-latest
-
-    defaults:
-      run:
-        working-directory: backend
 
     steps:
       - name: Baixar código
@@ -24,19 +20,26 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: backend/package-lock.json
+          cache-dependency-path: package-lock.json
 
       - name: Instalar dependências
         run: npm ci
 
       - name: Executar testes
+        working-directory: backend
         run: npm test
 
       - name: Verificar lint
+        working-directory: backend
         run: npm run lint
 
       - name: Compilar backend
+        working-directory: backend
         run: npm run build
 
       - name: Contrato OpenAPI em dia
+        working-directory: backend
         run: npm run contrato:verificar
+
+      - name: Verificar tipos gerados (@projeto/tipos)
+        run: npm run verificar -w @projeto/tipos
