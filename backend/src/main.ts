@@ -1,4 +1,3 @@
-
 import 'reflect-metadata';
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
@@ -8,6 +7,12 @@ import { AppModule } from './app.module.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+
+  const httpAdapter = app.getHttpAdapter();
+  const instance = httpAdapter.getInstance?.();
+  if (instance && typeof instance.set === 'function') {
+    instance.set('trust proxy', 1);
+  }
 
   app.use(helmet());
 
@@ -41,7 +46,7 @@ async function bootstrap() {
     jsonDocumentUrl: '/openapi.json',
   });
 
-  await app.listen(process.env.PORT ?? 3000);
+  await app.listen(process.env.PORT ?? 3000, '0.0.0.0');
 }
 
 bootstrap();
