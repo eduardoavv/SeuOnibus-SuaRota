@@ -1,0 +1,1030 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/": {
+      "get": {
+        "operationId": "AppController_getHello",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Mensagem retornada com sucesso."
+          }
+        },
+        "summary": "Verificar a mensagem inicial da API",
+        "tags": [
+          "Aplicação"
+        ]
+      }
+    },
+    "/onibus": {
+      "post": {
+        "operationId": "OnibusController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOnibusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Ônibus cadastrado com sucesso."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          }
+        },
+        "summary": "Cadastrar um novo ônibus",
+        "tags": [
+          "Ônibus"
+        ]
+      },
+      "get": {
+        "operationId": "OnibusController_findAll",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Número da página",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Quantidade por página",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "Filtrar pelo status do ônibus",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "placa",
+            "required": false,
+            "in": "query",
+            "description": "Filtrar pela placa",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de ônibus retornada com sucesso."
+          }
+        },
+        "summary": "Listar ônibus com filtros e paginação",
+        "tags": [
+          "Ônibus"
+        ]
+      }
+    },
+    "/onibus/{id}": {
+      "get": {
+        "operationId": "OnibusController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Identificador do ônibus",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ônibus encontrado."
+          },
+          "404": {
+            "description": "Ônibus não encontrado."
+          }
+        },
+        "summary": "Buscar ônibus pelo ID",
+        "tags": [
+          "Ônibus"
+        ]
+      },
+      "patch": {
+        "operationId": "OnibusController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Identificador do ônibus",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateOnibusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Ônibus atualizado com sucesso."
+          },
+          "404": {
+            "description": "Ônibus não encontrado."
+          }
+        },
+        "summary": "Atualizar dados de um ônibus",
+        "tags": [
+          "Ônibus"
+        ]
+      },
+      "delete": {
+        "operationId": "OnibusController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Identificador do ônibus",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ônibus excluído com sucesso."
+          },
+          "404": {
+            "description": "Ônibus não encontrado."
+          }
+        },
+        "summary": "Excluir um ônibus",
+        "tags": [
+          "Ônibus"
+        ]
+      }
+    },
+    "/paradas": {
+      "get": {
+        "operationId": "ParadasController_findAll",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Número da página",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Quantidade por página",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "nome",
+            "required": false,
+            "in": "query",
+            "description": "Filtrar pelo nome da parada",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de paradas retornada com sucesso."
+          }
+        },
+        "summary": "Listar paradas com filtros e paginação",
+        "tags": [
+          "Paradas"
+        ]
+      },
+      "post": {
+        "operationId": "ParadasController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateParadaDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Parada cadastrada com sucesso."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          }
+        },
+        "summary": "Cadastrar uma nova parada",
+        "tags": [
+          "Paradas"
+        ]
+      }
+    },
+    "/paradas/{id}": {
+      "get": {
+        "operationId": "ParadasController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Identificador da parada",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Parada encontrada."
+          },
+          "404": {
+            "description": "Parada não encontrada."
+          }
+        },
+        "summary": "Buscar parada pelo ID",
+        "tags": [
+          "Paradas"
+        ]
+      },
+      "put": {
+        "operationId": "ParadasController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Identificador da parada",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateParadaDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Parada atualizada com sucesso."
+          },
+          "404": {
+            "description": "Parada não encontrada."
+          }
+        },
+        "summary": "Atualizar uma parada existente",
+        "tags": [
+          "Paradas"
+        ]
+      },
+      "delete": {
+        "operationId": "ParadasController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Identificador da parada",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Parada excluída com sucesso."
+          },
+          "404": {
+            "description": "Parada não encontrada."
+          }
+        },
+        "summary": "Excluir uma parada",
+        "tags": [
+          "Paradas"
+        ]
+      }
+    },
+    "/rotas": {
+      "post": {
+        "operationId": "RotasController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRotasDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Rota cadastrada com sucesso."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          }
+        },
+        "summary": "Cadastrar uma nova rota",
+        "tags": [
+          "Rotas"
+        ]
+      },
+      "get": {
+        "operationId": "RotasController_findAll",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Número da página",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Quantidade por página",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "nome",
+            "required": false,
+            "in": "query",
+            "description": "Filtrar pelo nome da rota",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de rotas retornada com sucesso."
+          }
+        },
+        "summary": "Listar rotas com filtros e paginação",
+        "tags": [
+          "Rotas"
+        ]
+      }
+    },
+    "/rotas/{id}": {
+      "get": {
+        "operationId": "RotasController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Identificador da rota",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Rota encontrada."
+          },
+          "404": {
+            "description": "Rota não encontrada."
+          }
+        },
+        "summary": "Buscar rota pelo ID",
+        "tags": [
+          "Rotas"
+        ]
+      },
+      "put": {
+        "operationId": "RotasController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Identificador da rota",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateRotasDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Rota atualizada com sucesso."
+          },
+          "404": {
+            "description": "Rota não encontrada."
+          }
+        },
+        "summary": "Atualizar uma rota existente",
+        "tags": [
+          "Rotas"
+        ]
+      },
+      "delete": {
+        "operationId": "RotasController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Identificador da rota",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Rota excluída com sucesso."
+          },
+          "404": {
+            "description": "Rota não encontrada."
+          }
+        },
+        "summary": "Excluir uma rota",
+        "tags": [
+          "Rotas"
+        ]
+      }
+    },
+    "/localizacoes": {
+      "post": {
+        "operationId": "LocalizacaoController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateLocalizacaoDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Localização registrada com sucesso."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          }
+        },
+        "summary": "Registrar uma nova localização",
+        "tags": [
+          "Localização"
+        ]
+      },
+      "get": {
+        "operationId": "LocalizacaoController_findAll",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Número da página",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Quantidade por página",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "onibusId",
+            "required": false,
+            "in": "query",
+            "description": "Filtrar pelo ID do ônibus",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de localizações retornada com sucesso."
+          }
+        },
+        "summary": "Listar localizações com filtros e paginação",
+        "tags": [
+          "Localização"
+        ]
+      }
+    },
+    "/localizacoes/{id}": {
+      "get": {
+        "operationId": "LocalizacaoController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Identificador da localização",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Localização encontrada."
+          },
+          "404": {
+            "description": "Localização não encontrada."
+          }
+        },
+        "summary": "Buscar localização pelo ID",
+        "tags": [
+          "Localização"
+        ]
+      },
+      "put": {
+        "operationId": "LocalizacaoController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Identificador da localização",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateLocalizacaoDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Localização atualizada com sucesso."
+          },
+          "404": {
+            "description": "Localização não encontrada."
+          }
+        },
+        "summary": "Atualizar uma localização",
+        "tags": [
+          "Localização"
+        ]
+      },
+      "delete": {
+        "operationId": "LocalizacaoController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Identificador da localização",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Localização excluída com sucesso."
+          },
+          "404": {
+            "description": "Localização não encontrada."
+          }
+        },
+        "summary": "Excluir uma localização",
+        "tags": [
+          "Localização"
+        ]
+      }
+    },
+    "/localizacoes/rfid": {
+      "post": {
+        "operationId": "LocalizacaoController_createByRfid",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateLocalizacaoRfidDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Localização RFID registrada."
+          }
+        },
+        "summary": "Registrar localização por identificação RFID",
+        "tags": [
+          "Localização"
+        ]
+      }
+    },
+    "/localizacoes/rfid/{identificacaoRFID}/ultima": {
+      "get": {
+        "operationId": "LocalizacaoController_findLatestByRfid",
+        "parameters": [
+          {
+            "name": "identificacaoRFID",
+            "required": true,
+            "in": "path",
+            "description": "Identificação RFID do ônibus",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Última localização encontrada."
+          }
+        },
+        "summary": "Buscar última localização pelo RFID",
+        "tags": [
+          "Localização"
+        ]
+      }
+    },
+    "/usuarios": {
+      "post": {
+        "operationId": "UsuariosController_criar",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CriarUsuarioDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Usuário cadastrado com sucesso."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          }
+        },
+        "summary": "Cadastrar um novo usuário",
+        "tags": [
+          "Usuários"
+        ]
+      },
+      "get": {
+        "operationId": "UsuariosController_listar",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Lista de usuários retornada com sucesso."
+          }
+        },
+        "summary": "Listar todos os usuários",
+        "tags": [
+          "Usuários"
+        ]
+      }
+    },
+    "/usuarios/{id}": {
+      "get": {
+        "operationId": "UsuariosController_buscarPorId",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Identificador do usuário",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Usuário encontrado."
+          },
+          "404": {
+            "description": "Usuário não encontrado."
+          }
+        },
+        "summary": "Buscar usuário pelo ID",
+        "tags": [
+          "Usuários"
+        ]
+      },
+      "put": {
+        "operationId": "UsuariosController_atualizar",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Identificador do usuário",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AtualizarUsuarioDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Usuário atualizado com sucesso."
+          },
+          "404": {
+            "description": "Usuário não encontrado."
+          }
+        },
+        "summary": "Atualizar dados de um usuário",
+        "tags": [
+          "Usuários"
+        ]
+      },
+      "delete": {
+        "operationId": "UsuariosController_excluir",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Identificador do usuário",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Usuário excluído com sucesso."
+          },
+          "404": {
+            "description": "Usuário não encontrado."
+          }
+        },
+        "summary": "Excluir um usuário",
+        "tags": [
+          "Usuários"
+        ]
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "operationId": "AuthController_login",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/favoritos/{rotaId}": {
+      "post": {
+        "operationId": "FavoritosController_criar",
+        "parameters": [
+          {
+            "name": "rotaId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Favoritos"
+        ]
+      },
+      "patch": {
+        "operationId": "FavoritosController_atualizar",
+        "parameters": [
+          {
+            "name": "rotaId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Favoritos"
+        ]
+      },
+      "delete": {
+        "operationId": "FavoritosController_remover",
+        "parameters": [
+          {
+            "name": "rotaId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Favoritos"
+        ]
+      }
+    },
+    "/favoritos": {
+      "get": {
+        "operationId": "FavoritosController_listar",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Favoritos"
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "HealthController_check",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Health"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "SeuOnibus-SuaRota API",
+    "description": "Documentação da API do projeto SeuOnibus-SuaRota",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {
+      "CreateOnibusDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "UpdateOnibusDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateParadaDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "UpdateParadaDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateRotasDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "UpdateRotasDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateLocalizacaoDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateLocalizacaoRfidDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "UpdateLocalizacaoDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CriarUsuarioDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "AtualizarUsuarioDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "LoginDto": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  }
+}
