@@ -1,5 +1,4 @@
-﻿
-import {
+﻿import {
   Body,
   Controller,
   Delete,
@@ -12,6 +11,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import {
+  ApiBearerAuth,
   ApiOperation,
   ApiParam,
   ApiQuery,
@@ -36,9 +36,12 @@ export class OnibusController {
   @Post()
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(TipoUsuario.ADMIN)
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Cadastrar um novo ônibus' })
   @ApiResponse({ status: 201, description: 'Ônibus cadastrado com sucesso.' })
   @ApiResponse({ status: 400, description: 'Dados inválidos.' })
+  @ApiResponse({ status: 401, description: 'Não autenticado.' })
+  @ApiResponse({ status: 403, description: 'Acesso restrito a administradores.' })
   create(@Body() createOnibusDto: CreateOnibusDto) {
     return this.onibusService.create(createOnibusDto);
   }
@@ -76,9 +79,13 @@ export class OnibusController {
   @Patch(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(TipoUsuario.ADMIN)
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Atualizar dados de um ônibus' })
   @ApiParam({ name: 'id', description: 'Identificador do ônibus' })
   @ApiResponse({ status: 200, description: 'Ônibus atualizado com sucesso.' })
+  @ApiResponse({ status: 400, description: 'Dados inválidos.' })
+  @ApiResponse({ status: 401, description: 'Não autenticado.' })
+  @ApiResponse({ status: 403, description: 'Acesso restrito a administradores.' })
   @ApiResponse({ status: 404, description: 'Ônibus não encontrado.' })
   update(
     @Param('id', ParseIntPipe) id: number,
@@ -90,9 +97,12 @@ export class OnibusController {
   @Delete(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(TipoUsuario.ADMIN)
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Excluir um ônibus' })
   @ApiParam({ name: 'id', description: 'Identificador do ônibus' })
   @ApiResponse({ status: 200, description: 'Ônibus excluído com sucesso.' })
+  @ApiResponse({ status: 401, description: 'Não autenticado.' })
+  @ApiResponse({ status: 403, description: 'Acesso restrito a administradores.' })
   @ApiResponse({ status: 404, description: 'Ônibus não encontrado.' })
   remove(@Param('id', ParseIntPipe) id: number) {
     return this.onibusService.remove(id);
