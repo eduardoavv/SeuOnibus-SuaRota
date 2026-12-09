@@ -940,6 +940,26 @@
             }
           }
         ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "notificarAtraso": {
+                    "type": "boolean",
+                    "example": false,
+                    "description": "Define se o usuário deseja receber notificações de atraso."
+                  }
+                },
+                "required": [
+                  "notificarAtraso"
+                ]
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": ""
@@ -1079,6 +1099,19 @@
       "LoginDto": {
         "type": "object",
         "properties": {}
+      },
+      "AtualizarFavoritoDto": {
+        "type": "object",
+        "properties": {
+          "notificarAtraso": {
+            "type": "boolean",
+            "description": "Define se o usuário deseja receber notificações de atraso.",
+            "example": false
+          }
+        },
+        "required": [
+          "notificarAtraso"
+        ]
       }
     }
   }
