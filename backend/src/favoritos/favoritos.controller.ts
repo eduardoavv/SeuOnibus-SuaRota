@@ -13,12 +13,27 @@ import {
   BadRequestException,
 } from '@nestjs/common';
 
-import { ApiBearerAuth } from '@nestjs/swagger';
+import {
+  ApiBearerAuth,
+  ApiBody,
+  ApiProperty,
+} from '@nestjs/swagger';
+
 import { FavoritosService } from './favoritos.service.js';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 
 interface UsuarioAutenticado {
   id: number;
+}
+
+class AtualizarFavoritoDto {
+  @ApiProperty({
+    description:
+      'Define se o usuário deseja receber notificações de atraso.',
+    example: false,
+    type: Boolean,
+  })
+  notificarAtraso!: boolean;
 }
 
 @Controller('favoritos')
@@ -43,12 +58,13 @@ export class FavoritosController {
   }
 
   @Patch(':rotaId')
+  @ApiBody({ type: AtualizarFavoritoDto })
   atualizar(
     @Param('rotaId', ParseIntPipe) rotaId: number,
-    @Body('notificarAtraso') notificarAtraso: boolean,
+    @Body() body: AtualizarFavoritoDto,
     @Request() request: { user: UsuarioAutenticado },
   ) {
-    if (typeof notificarAtraso !== 'boolean') {
+    if (typeof body?.notificarAtraso !== 'boolean') {
       throw new BadRequestException(
         'notificarAtraso deve ser verdadeiro ou falso.',
       );
@@ -57,7 +73,7 @@ export class FavoritosController {
     return this.favoritosService.atualizarNotificacao(
       request.user.id,
       rotaId,
-      notificarAtraso,
+      body.notificarAtraso,
     );
   }
 
