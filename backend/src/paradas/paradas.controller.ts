@@ -1,5 +1,4 @@
-﻿
-import {
+﻿import {
   Body,
   Controller,
   Delete,
@@ -12,6 +11,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import {
+  ApiBearerAuth,
   ApiOperation,
   ApiParam,
   ApiQuery,
@@ -59,9 +59,12 @@ export class ParadasController {
   @Post()
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(TipoUsuario.ADMIN)
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Cadastrar uma nova parada' })
   @ApiResponse({ status: 201, description: 'Parada cadastrada com sucesso.' })
   @ApiResponse({ status: 400, description: 'Dados inválidos.' })
+  @ApiResponse({ status: 401, description: 'Não autenticado.' })
+  @ApiResponse({ status: 403, description: 'Acesso restrito a administradores.' })
   create(@Body() data: CreateParadaDto) {
     return this.paradasService.create(data);
   }
@@ -69,9 +72,13 @@ export class ParadasController {
   @Put(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(TipoUsuario.ADMIN)
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Atualizar uma parada existente' })
   @ApiParam({ name: 'id', description: 'Identificador da parada' })
   @ApiResponse({ status: 200, description: 'Parada atualizada com sucesso.' })
+  @ApiResponse({ status: 400, description: 'Dados inválidos.' })
+  @ApiResponse({ status: 401, description: 'Não autenticado.' })
+  @ApiResponse({ status: 403, description: 'Acesso restrito a administradores.' })
   @ApiResponse({ status: 404, description: 'Parada não encontrada.' })
   update(
     @Param('id', ParseIntPipe) id: number,
@@ -83,9 +90,12 @@ export class ParadasController {
   @Delete(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(TipoUsuario.ADMIN)
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Excluir uma parada' })
   @ApiParam({ name: 'id', description: 'Identificador da parada' })
   @ApiResponse({ status: 200, description: 'Parada excluída com sucesso.' })
+  @ApiResponse({ status: 401, description: 'Não autenticado.' })
+  @ApiResponse({ status: 403, description: 'Acesso restrito a administradores.' })
   @ApiResponse({ status: 404, description: 'Parada não encontrada.' })
   remove(@Param('id', ParseIntPipe) id: number) {
     return this.paradasService.remove(id);

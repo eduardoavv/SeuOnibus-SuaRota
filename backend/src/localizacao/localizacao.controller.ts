@@ -1,4 +1,3 @@
-
 import {
   Body,
   Controller,
@@ -11,7 +10,6 @@ import {
   Query,
   UseGuards,
 } from '@nestjs/common';
-
 import {
   ApiBearerAuth,
   ApiOperation,
@@ -45,6 +43,8 @@ export class LocalizacaoController {
   @ApiOperation({ summary: 'Registrar uma nova localização' })
   @ApiResponse({ status: 201, description: 'Localização registrada com sucesso.' })
   @ApiResponse({ status: 400, description: 'Dados inválidos.' })
+  @ApiResponse({ status: 401, description: 'Não autenticado.' })
+  @ApiResponse({ status: 403, description: 'Acesso restrito a administradores.' })
   create(@Body() data: CreateLocalizacaoDto) {
     return this.localizacaoService.create(data);
   }
@@ -55,6 +55,7 @@ export class LocalizacaoController {
   @ApiQuery({ name: 'limit', required: false, description: 'Quantidade por página' })
   @ApiQuery({ name: 'onibusId', required: false, description: 'Filtrar pelo ID do ônibus' })
   @ApiResponse({ status: 200, description: 'Lista de localizações retornada com sucesso.' })
+  @ApiResponse({ status: 401, description: 'Não autenticado.' })
   findAll(
     @Query('page') page?: string,
     @Query('limit') limit?: string,
@@ -71,6 +72,7 @@ export class LocalizacaoController {
   @ApiOperation({ summary: 'Buscar localização pelo ID' })
   @ApiParam({ name: 'id', description: 'Identificador da localização' })
   @ApiResponse({ status: 200, description: 'Localização encontrada.' })
+  @ApiResponse({ status: 401, description: 'Não autenticado.' })
   @ApiResponse({ status: 404, description: 'Localização não encontrada.' })
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.localizacaoService.findOne(id);
@@ -80,6 +82,9 @@ export class LocalizacaoController {
   @Roles(TipoUsuario.ADMIN)
   @ApiOperation({ summary: 'Registrar localização por identificação RFID' })
   @ApiResponse({ status: 201, description: 'Localização RFID registrada.' })
+  @ApiResponse({ status: 400, description: 'Dados inválidos.' })
+  @ApiResponse({ status: 401, description: 'Não autenticado.' })
+  @ApiResponse({ status: 403, description: 'Acesso restrito a administradores.' })
   createByRfid(@Body() data: CreateLocalizacaoRfidDto) {
     return this.localizacaoService.createByRfid(data);
   }
@@ -89,6 +94,9 @@ export class LocalizacaoController {
   @ApiOperation({ summary: 'Buscar última localização pelo RFID' })
   @ApiParam({ name: 'identificacaoRFID', description: 'Identificação RFID do ônibus' })
   @ApiResponse({ status: 200, description: 'Última localização encontrada.' })
+  @ApiResponse({ status: 401, description: 'Não autenticado.' })
+  @ApiResponse({ status: 403, description: 'Acesso restrito a administradores.' })
+  @ApiResponse({ status: 404, description: 'Nenhuma localização encontrada para o RFID informado.' })
   findLatestByRfid(
     @Param('identificacaoRFID') identificacaoRFID: string,
   ) {
@@ -100,6 +108,9 @@ export class LocalizacaoController {
   @ApiOperation({ summary: 'Atualizar uma localização' })
   @ApiParam({ name: 'id', description: 'Identificador da localização' })
   @ApiResponse({ status: 200, description: 'Localização atualizada com sucesso.' })
+  @ApiResponse({ status: 400, description: 'Dados inválidos.' })
+  @ApiResponse({ status: 401, description: 'Não autenticado.' })
+  @ApiResponse({ status: 403, description: 'Acesso restrito a administradores.' })
   @ApiResponse({ status: 404, description: 'Localização não encontrada.' })
   update(
     @Param('id', ParseIntPipe) id: number,
@@ -113,6 +124,8 @@ export class LocalizacaoController {
   @ApiOperation({ summary: 'Excluir uma localização' })
   @ApiParam({ name: 'id', description: 'Identificador da localização' })
   @ApiResponse({ status: 200, description: 'Localização excluída com sucesso.' })
+  @ApiResponse({ status: 401, description: 'Não autenticado.' })
+  @ApiResponse({ status: 403, description: 'Acesso restrito a administradores.' })
   @ApiResponse({ status: 404, description: 'Localização não encontrada.' })
   remove(@Param('id', ParseIntPipe) id: number) {
     return this.localizacaoService.remove(id);

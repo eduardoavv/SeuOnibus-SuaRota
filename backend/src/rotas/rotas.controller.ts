@@ -1,4 +1,3 @@
-
 import {
   Body,
   Controller,
@@ -12,6 +11,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import {
+  ApiBearerAuth,
   ApiOperation,
   ApiParam,
   ApiQuery,
@@ -36,9 +36,12 @@ export class RotasController {
   @Post()
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(TipoUsuario.ADMIN)
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Cadastrar uma nova rota' })
   @ApiResponse({ status: 201, description: 'Rota cadastrada com sucesso.' })
   @ApiResponse({ status: 400, description: 'Dados inválidos.' })
+  @ApiResponse({ status: 401, description: 'Não autenticado.' })
+  @ApiResponse({ status: 403, description: 'Acesso restrito a administradores.' })
   create(@Body() body: CreateRotasDto) {
     return this.rotasService.create(body);
   }
@@ -73,9 +76,13 @@ export class RotasController {
   @Put(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(TipoUsuario.ADMIN)
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Atualizar uma rota existente' })
   @ApiParam({ name: 'id', description: 'Identificador da rota' })
   @ApiResponse({ status: 200, description: 'Rota atualizada com sucesso.' })
+  @ApiResponse({ status: 400, description: 'Dados inválidos.' })
+  @ApiResponse({ status: 401, description: 'Não autenticado.' })
+  @ApiResponse({ status: 403, description: 'Acesso restrito a administradores.' })
   @ApiResponse({ status: 404, description: 'Rota não encontrada.' })
   update(
     @Param('id', ParseIntPipe) id: number,
@@ -87,9 +94,12 @@ export class RotasController {
   @Delete(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(TipoUsuario.ADMIN)
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Excluir uma rota' })
   @ApiParam({ name: 'id', description: 'Identificador da rota' })
   @ApiResponse({ status: 200, description: 'Rota excluída com sucesso.' })
+  @ApiResponse({ status: 401, description: 'Não autenticado.' })
+  @ApiResponse({ status: 403, description: 'Acesso restrito a administradores.' })
   @ApiResponse({ status: 404, description: 'Rota não encontrada.' })
   remove(@Param('id', ParseIntPipe) id: number) {
     return this.rotasService.remove(id);

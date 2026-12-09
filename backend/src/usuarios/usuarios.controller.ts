@@ -1,4 +1,3 @@
-
 import {
   Controller,
   Get,
@@ -11,6 +10,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import {
+  ApiBearerAuth,
   ApiOperation,
   ApiParam,
   ApiResponse,
@@ -42,8 +42,11 @@ export class UsuariosController {
   @Get()
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(TipoUsuario.ADMIN)
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Listar todos os usuários' })
   @ApiResponse({ status: 200, description: 'Lista de usuários retornada com sucesso.' })
+  @ApiResponse({ status: 401, description: 'Não autenticado.' })
+  @ApiResponse({ status: 403, description: 'Acesso restrito a administradores.' })
   listar() {
     return this.usuariosService.listar();
   }
@@ -51,10 +54,13 @@ export class UsuariosController {
   @Get(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(TipoUsuario.ADMIN)
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Buscar usuário pelo ID' })
   @ApiParam({ name: 'id', description: 'Identificador do usuário' })
   @ApiResponse({ status: 200, description: 'Usuário encontrado.' })
   @ApiResponse({ status: 404, description: 'Usuário não encontrado.' })
+  @ApiResponse({ status: 401, description: 'Não autenticado.' })
+  @ApiResponse({ status: 403, description: 'Acesso restrito a administradores.' })
   buscarPorId(@Param('id', ParseIntPipe) id: number) {
     return this.usuariosService.buscarPorId(id);
   }
@@ -62,10 +68,13 @@ export class UsuariosController {
   @Put(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(TipoUsuario.ADMIN)
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Atualizar dados de um usuário' })
   @ApiParam({ name: 'id', description: 'Identificador do usuário' })
   @ApiResponse({ status: 200, description: 'Usuário atualizado com sucesso.' })
   @ApiResponse({ status: 404, description: 'Usuário não encontrado.' })
+  @ApiResponse({ status: 401, description: 'Não autenticado.' })
+  @ApiResponse({ status: 403, description: 'Acesso restrito a administradores.' })
   atualizar(
     @Param('id', ParseIntPipe) id: number,
     @Body() dados: AtualizarUsuarioDto,
@@ -76,10 +85,13 @@ export class UsuariosController {
   @Delete(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(TipoUsuario.ADMIN)
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Excluir um usuário' })
   @ApiParam({ name: 'id', description: 'Identificador do usuário' })
   @ApiResponse({ status: 200, description: 'Usuário excluído com sucesso.' })
   @ApiResponse({ status: 404, description: 'Usuário não encontrado.' })
+  @ApiResponse({ status: 401, description: 'Não autenticado.' })
+  @ApiResponse({ status: 403, description: 'Acesso restrito a administradores.' })
   excluir(@Param('id', ParseIntPipe) id: number) {
     return this.usuariosService.excluir(id);
   }
