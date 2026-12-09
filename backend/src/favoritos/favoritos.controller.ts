@@ -19,6 +19,8 @@ import {
   ApiProperty,
 } from '@nestjs/swagger';
 
+import { IsBoolean } from 'class-validator';
+
 import { FavoritosService } from './favoritos.service.js';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 
@@ -33,6 +35,7 @@ class AtualizarFavoritoDto {
     example: false,
     type: Boolean,
   })
+  @IsBoolean()
   notificarAtraso!: boolean;
 }
 
